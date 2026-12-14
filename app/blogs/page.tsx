@@ -8,13 +8,8 @@ const Blogs = async ({
   searchParams: Promise<{ filter?: string }>
 }) => {
   const { filter } = await searchParams
-  const filterBlogs = typeof filter === "string"
-  const allBlogs = getBlogs()
-  const blogs = filterBlogs
-    ? allBlogs.filter((blog) =>
-        blog.title.toLowerCase().includes(filter.toLowerCase()),
-      )
-    : allBlogs
+  const filterBlogs = typeof filter === "string" ? filter : ""
+  const blogs = await getBlogs(filterBlogs)
 
   return (
     <div>
