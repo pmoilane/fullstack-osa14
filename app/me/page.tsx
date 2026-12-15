@@ -32,4 +32,6 @@ const Me = async () => {
   )
 }
 
+export const instant = false
+
 export default Me
