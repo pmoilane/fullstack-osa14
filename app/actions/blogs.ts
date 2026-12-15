@@ -5,7 +5,10 @@ import { revalidatePath } from "next/cache"
 import { addBlog, incrementBlogLikes } from "../services/blogs"
 import { auth } from "@/auth"
 
-export const createBlog = async (formData: FormData) => {
+export const createBlog = async (
+  prevState: { errors: { [key: string]: { error: string } } },
+  formData: FormData,
+) => {
   const session = await auth()
   if (!session) {
     redirect("/login")
@@ -14,6 +17,27 @@ export const createBlog = async (formData: FormData) => {
   const title = formData.get("title") as string
   const author = formData.get("author") as string
   const url = formData.get("url") as string
+  const errors: { [key: string]: { error: string } } = {}
+
+  if (!title || title.length < 5) {
+    errors["title"] = {
+      error: "Blog title must be at least 5 characters long",
+    }
+  }
+
+  if (!author || author.length < 5) {
+    errors["author"] = {
+      error: "Blog author must be at least 5 characters long",
+    }
+  }
+
+  if (!url || url.length < 5) {
+    errors["url"] = { error: "Blog URL must be at least 5 characters long" }
+  }
+  if (Object.keys(errors).length > 0) {
+    return { errors, values: { title, author, url } }
+  }
+
   await addBlog(title, author, url)
 
   revalidatePath("/blogs")
