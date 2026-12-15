@@ -8,6 +8,20 @@
       "when": 1797283824661,
       "tag": "0000_early_tony_stark",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797291136454,
+      "tag": "0001_smiling_cyclops",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797291431141,
+      "tag": "0002_daily_carlie_cooper",
+      "breakpoints": true
     }
   ]
 }

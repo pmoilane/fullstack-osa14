@@ -1,4 +1,4 @@
-import { eq, ilike } from "drizzle-orm"
+import { eq, ilike, sql } from "drizzle-orm"
 import { db } from "../../db"
 import { blogs } from "../../db/schema"
 
@@ -13,7 +13,11 @@ export const getBlogs = async (filterBlogs: string) => {
 }
 
 export const addBlog = async (title: string, author: string, url: string) => {
-  await db.insert(blogs).values({ title, author, url })
+  const user = (await db.query.users.findFirst({
+    orderBy: sql`RANDOM()`,
+  })) ?? { id: 1 }
+
+  await db.insert(blogs).values({ title, author, url, userId: user.id })
 }
 
 export const getBlogById = (id: number) => {
