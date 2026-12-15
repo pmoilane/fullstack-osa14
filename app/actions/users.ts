@@ -4,7 +4,8 @@ import { redirect } from "next/navigation"
 import bcrypt from "bcryptjs"
 import { db } from "@/db"
 import { users } from "@/db/schema"
-import { getUserWithBlogs } from "../services/users"
+import { addToken, getUserWithBlogs } from "../services/users"
+import { revalidatePath } from "next/cache"
 
 export const registerUser = async (
   prevState: { errors: { [key: string]: { error: string } } },
@@ -48,4 +49,11 @@ export const registerUser = async (
   await db.insert(users).values({ username, name, passwordHash })
 
   redirect("/login")
+}
+
+export const generateToken = async (formData: FormData) => {
+  const id = Number(formData.get("id"))
+  const token = crypto.randomUUID()
+  await addToken(id, token)
+  revalidatePath("/me")
 }

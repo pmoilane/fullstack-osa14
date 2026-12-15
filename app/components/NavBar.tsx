@@ -8,18 +8,15 @@ export default function NavBar() {
   const { data: session } = useSession()
 
   return (
-    <nav className="bg-orange-700 px-6 py-1 flex items-center gap-2">
+    <nav className="bg-orange-700 px-6 py-1 flex items-center gap-4">
       <NavLink href="/">home</NavLink>
-      {" | "}
       <NavLink href="/blogs">blogs</NavLink>
-      {" | "}
       <NavLink href="/users">users</NavLink>
-      {" | "}
       {session ? (
         <>
           <NavLink href="/blogs/new">add blog</NavLink>
-          {" | "}
-          <strong>logged in as {session.user?.name} </strong>{" "}
+          <strong>logged in as {session.user?.name} </strong>
+          <NavLink href="/me">me</NavLink>
           <button
             onClick={() => signOut()}
             className="border rounded px-2 bg-gray-600 hover:bg-gray-500">
@@ -29,7 +26,6 @@ export default function NavBar() {
       ) : (
         <>
           <NavLink href="/login">login</NavLink>
-          {" | "}
           <Link href="/register">register</Link>
         </>
       )}
