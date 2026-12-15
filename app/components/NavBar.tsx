@@ -2,28 +2,33 @@
 
 import Link from "next/link"
 import { useSession, signOut } from "next-auth/react"
+import NavLink from "./NavLink"
 
 export default function NavBar() {
   const { data: session } = useSession()
 
   return (
-    <nav>
-      <Link href="/">home</Link>
+    <nav className="bg-orange-700 px-6 py-1 flex items-center gap-2">
+      <NavLink href="/">home</NavLink>
       {" | "}
-      <Link href="/blogs">blogs</Link>
+      <NavLink href="/blogs">blogs</NavLink>
       {" | "}
-      <Link href="/users">users</Link>
+      <NavLink href="/users">users</NavLink>
       {" | "}
       {session ? (
         <>
-          <Link href="/blogs/new">add blog</Link>
+          <NavLink href="/blogs/new">add blog</NavLink>
           {" | "}
           <strong>logged in as {session.user?.name} </strong>{" "}
-          <button onClick={() => signOut()}>logout</button>
+          <button
+            onClick={() => signOut()}
+            className="border rounded px-2 bg-gray-600 hover:bg-gray-500">
+            logout
+          </button>
         </>
       ) : (
         <>
-          <Link href="/login">login</Link>
+          <NavLink href="/login">login</NavLink>
           {" | "}
           <Link href="/register">register</Link>
         </>

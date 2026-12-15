@@ -1,17 +1,30 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect } from "react"
 import { createBlog } from "../../actions/blogs"
+import { useNotification } from "@/app/components/NotificationContext"
+import { useRouter } from "next/navigation"
 
 const NewBlog = () => {
   const [state, formAction] = useActionState(createBlog, {
     errors: {},
     values: { title: "", author: "", url: "" },
+    success: false,
   })
+  const { showNotification } = useNotification()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (state.success) {
+      showNotification("blog added")
+      formAction(null as unknown as FormData)
+      router.push("/blogs")
+    }
+  }, [state, showNotification, router])
 
   return (
-    <div>
-      <h2>Add a new blog</h2>
+    <div className="mx-auto p-6">
+      <h2 className="text-3xl font-bold mb-2">Add a new blog</h2>
       <form action={formAction}>
         <div>
           <label>
@@ -21,6 +34,7 @@ const NewBlog = () => {
               type="text"
               name="title"
               defaultValue={state.values?.title}
+              className="border block text-sm rounded px-2 py-1.5"
             />
           </label>
           {state.errors.title?.error && (
@@ -35,6 +49,7 @@ const NewBlog = () => {
               type="text"
               name="author"
               defaultValue={state.values?.author}
+              className="border block text-sm rounded px-2 py-1.5"
             />
           </label>
           {state.errors.author?.error && (
@@ -49,13 +64,18 @@ const NewBlog = () => {
               type="text"
               name="url"
               defaultValue={state.values?.url}
+              className="border block text-sm rounded px-2 py-1.5"
             />
           </label>
           {state.errors.url?.error && (
             <p style={{ color: "red" }}>{state.errors.url?.error}</p>
           )}
         </div>
-        <button type="submit">Add</button>
+        <button
+          type="submit"
+          className="bg-orange-700 hover:bg-orange-600 px-5 py-1 rounded text-sm">
+          Add
+        </button>
       </form>
     </div>
   )

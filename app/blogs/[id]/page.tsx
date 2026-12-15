@@ -11,14 +11,22 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   }
 
   return (
-    <div>
-      <h2>{blog.title}</h2>
-      <p>author: {blog.author}</p>
-      <a href={blog.url}>{blog.url}</a>
-      <p>likes: {blog.likes}</p>
+    <div className="mx-auto p-6">
+      <h2 className="text-3xl font-bold mb-2">{blog.title}</h2>
+      <p className="py-2">author: {blog.author}</p>
+      <a
+        href={blog.url}
+        className="text-blue-500 text-white hover:underline hover:bg-slate-600 box border bg-slate-800 px-4 py-2 rounded">
+        {blog.url}
+      </a>
+      <p className="py-2">likes: {blog.likes}</p>
       <form action={likeBlog}>
         <input type="hidden" name="id" value={blog.id} />
-        <button type="submit">like</button>
+        <button
+          type="submit"
+          className="bg-orange-700 hover:bg-orange-600 px-5 py-1 rounded text-sm">
+          like
+        </button>
       </form>
     </div>
   )

@@ -12,23 +12,35 @@ const Blogs = async ({
   const blogs = await getBlogs(filterBlogs)
 
   return (
-    <div>
-      <h2>Blogs</h2>
+    <div className="mx-auto p-6">
+      <h2 className="text-3xl font-bold mb-2">Blogs</h2>
       <form action={filterBlogList}>
         <div>
           <label>
             Filter
-            <input type="text" name="filter" />
+            <input
+              type="text"
+              name="filter"
+              className="border block text-sm rounded px-2 py-1.5"
+            />
           </label>
         </div>
-        <button type="submit">search</button>
+        <button
+          type="submit"
+          className="bg-orange-700 hover:bg-orange-500 px-5 py-1 rounded text-sm mb-3">
+          search
+        </button>
       </form>
-      <ul>
+      <ul className="space-y-4">
         {blogs
           .sort((a, b) => b.likes - a.likes)
           .map((blog) => (
             <li key={blog.id}>
-              <Link href={`/blogs/${blog.id}`}>{blog.title}</Link>
+              <Link
+                href={`/blogs/${blog.id}`}
+                className="text-blue-500 text-white hover:underline hover:bg-slate-600 box border bg-slate-800 px-4 py-2 rounded">
+                {blog.title}
+              </Link>
             </li>
           ))}
       </ul>

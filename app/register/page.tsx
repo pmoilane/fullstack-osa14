@@ -10,8 +10,8 @@ export default function RegisterPage() {
   })
 
   return (
-    <div>
-      <h2>Register</h2>
+    <div className="mx-auto p-6">
+      <h2 className="text-3xl font-bold mb-2">Register</h2>
       <form action={formAction}>
         <div>
           <label>
@@ -21,6 +21,7 @@ export default function RegisterPage() {
               type="text"
               name="username"
               defaultValue={state.values?.username}
+              className="border block text-sm rounded px-2 py-1.5"
             />
           </label>
           {state.errors.username?.error && (
@@ -36,6 +37,7 @@ export default function RegisterPage() {
               name="name"
               defaultValue={state.values?.name}
               required
+              className="border block text-sm rounded px-2 py-1.5"
             />
           </label>
         </div>
@@ -47,6 +49,7 @@ export default function RegisterPage() {
               type="password"
               name="password"
               defaultValue={state.values?.password}
+              className="border block text-sm rounded px-2 py-1.5"
             />
           </label>
           {state.errors.password?.error && (
@@ -61,6 +64,7 @@ export default function RegisterPage() {
               type="password"
               name="passwordConfirm"
               defaultValue={state.values?.passwordConfirm}
+              className="border block text-sm rounded px-2 py-1.5"
             />
           </label>
           {state.errors.passwordConfirm?.error && (
@@ -69,7 +73,11 @@ export default function RegisterPage() {
             </p>
           )}
         </div>
-        <button type="submit">Register</button>
+        <button
+          type="submit"
+          className="bg-orange-700 hover:bg-orange-500 px-5 py-1 rounded text-sm">
+          Register
+        </button>
       </form>
     </div>
   )
