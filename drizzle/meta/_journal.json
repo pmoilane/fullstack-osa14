@@ -22,6 +22,13 @@
       "when": 1797291431141,
       "tag": "0002_daily_carlie_cooper",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797297254258,
+      "tag": "0003_soft_satana",
+      "breakpoints": true
     }
   ]
 }

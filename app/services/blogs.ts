@@ -1,6 +1,7 @@
 import { eq, ilike, sql } from "drizzle-orm"
 import { db } from "../../db"
 import { blogs } from "../../db/schema"
+import { getCurrentUser } from "./session"
 
 export const getBlogs = async (filterBlogs: string) => {
   if (filterBlogs.length != 0) {
@@ -13,9 +14,10 @@ export const getBlogs = async (filterBlogs: string) => {
 }
 
 export const addBlog = async (title: string, author: string, url: string) => {
-  const user = (await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  })) ?? { id: 1 }
+  const user = await getCurrentUser()
+  if (!user) {
+    throw new Error("No user logged in")
+  }
 
   await db.insert(blogs).values({ title, author, url, userId: user.id })
 }
