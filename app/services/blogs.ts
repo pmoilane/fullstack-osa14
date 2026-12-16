@@ -25,6 +25,7 @@ export const addBlog = async (title: string, author: string, url: string) => {
 export const getBlogById = (id: number) => {
   return db.query.blogs.findFirst({
     where: eq(blogs.id, id),
+    with: { readingList: true },
   })
 }
 
