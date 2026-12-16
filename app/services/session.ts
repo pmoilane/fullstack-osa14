@@ -26,7 +26,7 @@ export const getCurrentUserWithReadingList = async () => {
       readingList: {
         with: {
           blog: {
-            columns: { id: true, title: true },
+            columns: { id: true, title: true, read: true },
           },
         },
       },
