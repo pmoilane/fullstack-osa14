@@ -1,10 +1,7 @@
 "use server"
 
 import { redirect } from "next/navigation"
-import bcrypt from "bcryptjs"
-import { db } from "@/db"
-import { users } from "@/db/schema"
-import { addToken, getUserWithBlogs } from "../services/users"
+import { addToken, createUser, getUserWithBlogs } from "../services/users"
 import { revalidatePath } from "next/cache"
 
 export const registerUser = async (
@@ -44,9 +41,7 @@ export const registerUser = async (
     return { errors, values: { username, name, password, passwordConfirm } }
   }
 
-  const passwordHash = await bcrypt.hash(password, 10)
-
-  await db.insert(users).values({ username, name, passwordHash })
+  createUser(username, name, password)
 
   redirect("/login")
 }
