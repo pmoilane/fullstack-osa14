@@ -14,9 +14,13 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   }
 
   return (
-    <div className="mx-auto p-6">
-      <h2 className="text-3xl font-bold mb-2">{blog.title}</h2>
-      <p className="py-2">author: {blog.author}</p>
+    <div data-testid="blog-detail" className="mx-auto p-6">
+      <h2 data-testid="blog-title" className="text-3xl font-bold mb-2">
+        {blog.title}
+      </h2>
+      <p data-testid="blog-author" className="py-2">
+        author: {blog.author}
+      </p>
       <a
         href={blog.url}
         className="text-blue-500 text-white hover:underline hover:bg-slate-600 box border bg-slate-800 px-4 py-2 rounded">
@@ -39,6 +43,7 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
               <input type="hidden" name="userId" value={user?.id} />
               <button
                 type="submit"
+                data-testid="add-to-reading-list-button"
                 className="bg-purple-700 hover:bg-purple-600 px-5 py-1 rounded text-sm">
                 add to reading list
               </button>

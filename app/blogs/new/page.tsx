@@ -73,8 +73,9 @@ const NewBlog = () => {
         </div>
         <button
           type="submit"
+          data-testid="create-blog-button"
           className="bg-orange-700 hover:bg-orange-600 px-5 py-1 rounded text-sm">
-          Add
+          Create
         </button>
       </form>
     </div>

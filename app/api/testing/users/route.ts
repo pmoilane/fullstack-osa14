@@ -10,5 +10,6 @@ export const POST = async (req: NextRequest) => {
   }
   const body = await req.json()
   const { username, name, password } = body
-  createUser(username, name, password)
+  await createUser(username, name, password)
+  return NextResponse.json({ status: 201, message: "user created" })
 }

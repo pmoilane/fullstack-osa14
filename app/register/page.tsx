@@ -25,7 +25,9 @@ export default function RegisterPage() {
             />
           </label>
           {state.errors.username?.error && (
-            <p style={{ color: "red" }}>{state.errors.username?.error}</p>
+            <p style={{ color: "red" }} data-testid="username-error">
+              {state.errors.username?.error}
+            </p>
           )}
         </div>
         <div>
@@ -58,7 +60,7 @@ export default function RegisterPage() {
         </div>
         <div>
           <label>
-            PasswordConfirm
+            Confirm Password
             <input
               id="passwordConfirm"
               type="password"
@@ -68,13 +70,14 @@ export default function RegisterPage() {
             />
           </label>
           {state.errors.passwordConfirm?.error && (
-            <p style={{ color: "red" }}>
+            <p data-testid="passwordConfirm-error" style={{ color: "red" }}>
               {state.errors.passwordConfirm?.error}
             </p>
           )}
         </div>
         <button
           type="submit"
+          data-testid="register-button"
           className="bg-orange-700 hover:bg-orange-500 px-5 py-1 rounded text-sm">
           Register
         </button>
