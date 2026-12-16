@@ -12,9 +12,6 @@ const Me = async () => {
   const unReadBlogs = user.readingList.filter((rl) => rl.read === false)
   const readBlogs = user.readingList.filter((rl) => rl.read === true)
 
-  console.log(unReadBlogs)
-  console.log(readBlogs)
-
   return (
     <div className="mx-auto p-6">
       <div className="p-2">
